@@ -82,7 +82,10 @@ export default function HeroCanvas() {
     }
 
     function ready() {
-      forceFrame(0);
+      // Reset prevP so tick() always re-evaluates after load, then sync to
+      // the actual scroll position instead of blindly showing frame 0.
+      prevP.current = -1;
+      onScroll();
       setTimeout(() => {
         if (loaderRef.current) {
           loaderRef.current.style.opacity = '0';
