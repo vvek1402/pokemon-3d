@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 
 const N = 40;
 
@@ -66,7 +67,6 @@ export default function HeroCanvas() {
     window.addEventListener('resize', resize);
     resize();
 
-    // Preload frames
     for (let i = 0; i < N; i++) {
       const img = new Image();
       const num = String(i + 1).padStart(3, '0');
@@ -84,17 +84,19 @@ export default function HeroCanvas() {
     function ready() {
       forceFrame(0);
       setTimeout(() => {
-        if (loaderRef.current) { loaderRef.current.style.opacity = '0'; loaderRef.current.style.visibility = 'hidden'; }
+        if (loaderRef.current) {
+          loaderRef.current.style.opacity = '0';
+          loaderRef.current.style.visibility = 'hidden';
+        }
         const tag = document.querySelector('.hero-tag') as HTMLElement;
         const h1  = document.querySelector('.hero-h1')  as HTMLElement;
-        const sub = document.querySelector('.hero-sub')  as HTMLElement;
+        const sub = document.querySelector('.hero-sub') as HTMLElement;
         if (tag) { tag.style.transition = 'opacity 1s .3s, transform 1s .3s'; tag.style.opacity = '1'; tag.style.transform = 'translateY(0)'; }
         if (h1)  { h1.style.transition  = 'opacity 1s .55s, transform 1s .55s'; h1.style.opacity = '1'; h1.style.transform = 'translateY(0)'; }
         if (sub) { sub.style.transition = 'opacity 1s .8s, transform 1s .8s'; sub.style.opacity = '1'; sub.style.transform = 'translateY(0)'; }
       }, 400);
     }
 
-    // Scroll driver
     const sec = document.getElementById('scroll-section')!;
     let raf = false;
     function onScroll() {
@@ -119,8 +121,17 @@ export default function HeroCanvas() {
   return (
     <>
       {/* Loader */}
-      <div ref={loaderRef} style={{ position:'fixed', inset:0, background:'#000', zIndex:9999, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', transition:'opacity .8s, visibility .8s' }}>
-        <svg style={{ width:80, height:80, animation:'spin 1s linear infinite' }} viewBox="0 0 80 80">
+      <div
+        ref={loaderRef}
+        style={{
+          position: 'fixed', inset: 0,
+          background: '#000',
+          zIndex: 9999,
+          display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+          transition: 'opacity .8s, visibility .8s',
+        }}
+      >
+        <svg style={{ width: 80, height: 80, animation: 'spin 1s linear infinite' }} viewBox="0 0 80 80">
           <circle cx="40" cy="40" r="37" fill="none" stroke="#222" strokeWidth="2"/>
           <path d="M3 40 Q3 3 40 3 Q77 3 77 40" fill="#CC0000"/>
           <path d="M3 40 Q3 77 40 77 Q77 77 77 40" fill="#e8e8e8"/>
@@ -128,41 +139,114 @@ export default function HeroCanvas() {
           <circle cx="40" cy="40" r="10" fill="#e8e8e8" stroke="#222" strokeWidth="2.5"/>
           <circle cx="40" cy="40" r="5" fill="#ccc"/>
         </svg>
-        <div style={{ width:220, height:3, background:'rgba(255,255,255,.12)', borderRadius:2, marginTop:28, overflow:'hidden' }}>
-          <div ref={lfRef} style={{ height:'100%', background:'linear-gradient(90deg,#CC0000,#FFD700)', width:'0%', transition:'width .1s' }}/>
+        <div style={{ width: 220, height: 3, background: 'rgba(255,255,255,.12)', borderRadius: 2, marginTop: 28, overflow: 'hidden' }}>
+          <div ref={lfRef} style={{ height: '100%', background: 'linear-gradient(90deg,#CC0000,#ff3333)', width: '0%', transition: 'width .1s' }}/>
         </div>
-        <p style={{ marginTop:14, fontFamily:'var(--font-orbitron)', fontSize:11, letterSpacing:4, color:'rgba(255,255,255,.4)', textTransform:'uppercase' }}>Loading World</p>
+        <p style={{ marginTop: 14, fontFamily: 'var(--font-orbitron)', fontSize: 11, letterSpacing: 4, color: 'rgba(255,255,255,.4)', textTransform: 'uppercase' }}>Loading World</p>
       </div>
 
       {/* Hero scroll section */}
-      <div id="scroll-section" style={{ height:'1000vh', position:'relative' }}>
-        <div id="pin-hero" style={{ position:'sticky', top:0, height:'100vh', width:'100%', overflow:'hidden', background:'#000' }}>
+      <div id="scroll-section" style={{ height: '1000vh', position: 'relative' }}>
+        <div id="pin-hero" style={{ position: 'sticky', top: 0, height: '100vh', width: '100%', overflow: 'hidden', background: '#000' }}>
 
-          {/* Background */}
-          <div style={{ position:'absolute', inset:0, background:'radial-gradient(ellipse 60% 40% at 50% 40%, rgba(20,20,20,.9) 0%, transparent 70%), #000', animation:'bg-breathe 8s ease-in-out infinite alternate' }}/>
+          {/* Background breathe */}
+          <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 60% 40% at 50% 40%, rgba(20,20,20,.9) 0%, transparent 70%), #000', animation: 'bg-breathe 8s ease-in-out infinite alternate' }}/>
+
+          {/* Red glow behind canvas center */}
+          <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '70vw', height: '70vh', background: 'radial-gradient(ellipse at center, rgba(204,0,0,.18) 0%, rgba(204,0,0,.06) 40%, transparent 70%)', pointerEvents: 'none', zIndex: 1 }}/>
 
           {/* Stars */}
-          <div style={{ position:'absolute', inset:0, pointerEvents:'none', opacity:.5, backgroundImage:'radial-gradient(1px 1px at 12% 8%, rgba(255,255,255,.7) 0%, transparent 100%), radial-gradient(1px 1px at 28% 15%, rgba(255,255,255,.5) 0%, transparent 100%), radial-gradient(1px 1px at 44% 5%, rgba(255,255,255,.6) 0%, transparent 100%), radial-gradient(1px 1px at 60% 12%, rgba(255,255,255,.4) 0%, transparent 100%), radial-gradient(1px 1px at 75% 6%, rgba(255,255,255,.7) 0%, transparent 100%), radial-gradient(2px 2px at 33% 22%, rgba(255,255,255,.8) 0%, transparent 100%), radial-gradient(2px 2px at 67% 28%, rgba(255,255,255,.7) 0%, transparent 100%), radial-gradient(1px 1px at 88% 18%, rgba(255,255,255,.5) 0%, transparent 100%), radial-gradient(1px 1px at 5% 25%, rgba(255,255,255,.4) 0%, transparent 100%), radial-gradient(1px 1px at 92% 35%, rgba(255,255,255,.6) 0%, transparent 100%)' }}/>
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: .5, backgroundImage: 'radial-gradient(1px 1px at 12% 8%, rgba(255,255,255,.7) 0%, transparent 100%), radial-gradient(1px 1px at 28% 15%, rgba(255,255,255,.5) 0%, transparent 100%), radial-gradient(1px 1px at 44% 5%, rgba(255,255,255,.6) 0%, transparent 100%), radial-gradient(1px 1px at 60% 12%, rgba(255,255,255,.4) 0%, transparent 100%), radial-gradient(1px 1px at 75% 6%, rgba(255,255,255,.7) 0%, transparent 100%), radial-gradient(2px 2px at 33% 22%, rgba(255,255,255,.8) 0%, transparent 100%), radial-gradient(2px 2px at 67% 28%, rgba(255,255,255,.7) 0%, transparent 100%), radial-gradient(1px 1px at 88% 18%, rgba(255,255,255,.5) 0%, transparent 100%), radial-gradient(1px 1px at 5% 25%, rgba(255,255,255,.4) 0%, transparent 100%), radial-gradient(1px 1px at 92% 35%, rgba(255,255,255,.6) 0%, transparent 100%)' }}/>
+
+          {/* POKÉMON watermark */}
+          <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', fontFamily: 'var(--font-orbitron)', fontSize: 'clamp(80px, 20vw, 280px)', fontWeight: 900, letterSpacing: 8, color: 'rgba(255,255,255,.03)', textTransform: 'uppercase', whiteSpace: 'nowrap', pointerEvents: 'none', zIndex: 1, userSelect: 'none' }}>
+            POKÉMON
+          </div>
 
           {/* Ground fade */}
-          <div style={{ position:'absolute', bottom:0, left:0, right:0, height:'35%', background:'linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.3) 40%, transparent 100%)', pointerEvents:'none' }}/>
+          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '35%', background: 'linear-gradient(to top, rgba(0,0,0,.8) 0%, rgba(0,0,0,.3) 40%, transparent 100%)', pointerEvents: 'none', zIndex: 2 }}/>
 
           {/* Canvas */}
-          <canvas ref={canvasRef} style={{ position:'absolute', inset:0, width:'100%', height:'100%', display:'block', willChange:'transform' }}/>
+          <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', willChange: 'transform', zIndex: 2 }}/>
 
-          {/* Hero text */}
-          <div ref={heroCopy} style={{ position:'absolute', bottom:'9%', left:'50%', transform:'translateX(-50%)', textAlign:'center', zIndex:10, pointerEvents:'none', width:'90%' }}>
-            <span className="hero-tag" style={{ display:'block', fontFamily:'var(--font-orbitron)', fontSize:11, letterSpacing:6, textTransform:'uppercase', color:'#FFD700', opacity:0, transform:'translateY(18px)', marginBottom:14 }}>The Adventure Begins</span>
-            <span className="hero-h1" style={{ display:'block', fontFamily:'var(--font-orbitron)', fontSize:'clamp(38px,8vw,96px)', fontWeight:900, lineHeight:1, letterSpacing:3, textTransform:'uppercase', background:'linear-gradient(135deg,#fff 0%,#FFD700 38%,#ff8c00 65%,#CC0000 100%)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', filter:'drop-shadow(0 0 40px rgba(255,200,0,.45))', opacity:0, transform:'translateY(28px)' }}>Choose Your<br/>Destiny</span>
-            <span className="hero-sub" style={{ display:'block', fontSize:'clamp(13px,1.8vw,18px)', color:'rgba(255,255,255,.6)', letterSpacing:2, marginTop:16, opacity:0, transform:'translateY(18px)' }}>A World of Wonder Awaits</span>
+          {/* Hero copy */}
+          <div
+            ref={heroCopy}
+            style={{
+              position: 'absolute', bottom: '9%', left: '50%',
+              transform: 'translateX(-50%)',
+              textAlign: 'center', zIndex: 10, pointerEvents: 'none', width: '90%',
+            }}
+          >
+            <span
+              className="hero-tag"
+              style={{
+                display: 'inline-block',
+                fontFamily: 'var(--font-orbitron)',
+                fontSize: 11,
+                letterSpacing: 6,
+                textTransform: 'uppercase',
+                color: 'rgba(255,255,255,.45)',
+                opacity: 0,
+                transform: 'translateY(18px)',
+                marginBottom: 14,
+                border: '1px solid rgba(255,255,255,.12)',
+                padding: '5px 18px',
+                borderRadius: 50,
+              }}
+            >
+              The Adventure Begins
+            </span>
+            <span
+              className="hero-h1"
+              style={{
+                display: 'block',
+                fontFamily: 'var(--font-orbitron)',
+                fontSize: 'clamp(38px,8vw,96px)',
+                fontWeight: 900,
+                lineHeight: 1,
+                letterSpacing: 3,
+                textTransform: 'uppercase',
+                color: '#fff',
+                filter: 'drop-shadow(0 0 60px rgba(204,0,0,.5))',
+                opacity: 0,
+                transform: 'translateY(28px)',
+                marginTop: 14,
+              }}
+            >
+              Choose Your<br/>Destiny
+            </span>
+            <span
+              className="hero-sub"
+              style={{
+                display: 'block',
+                fontSize: 'clamp(13px,1.8vw,18px)',
+                color: 'rgba(255,255,255,.5)',
+                letterSpacing: 3,
+                marginTop: 16,
+                opacity: 0,
+                transform: 'translateY(18px)',
+                fontFamily: 'var(--font-nunito)',
+              }}
+            >
+              A World of Wonder Awaits
+            </span>
           </div>
 
           {/* Scroll cue */}
-          <div ref={scrollCue} style={{ position:'absolute', bottom:'3.5%', left:'50%', transform:'translateX(-50%)', display:'flex', flexDirection:'column', alignItems:'center', gap:8, zIndex:10, pointerEvents:'none', transition:'opacity .4s' }}>
-            <div style={{ width:22, height:34, border:'2px solid rgba(255,255,255,.28)', borderRadius:11, position:'relative' }}>
-              <div style={{ position:'absolute', top:5, left:'50%', transform:'translateX(-50%)', width:3, height:8, background:'rgba(255,255,255,.6)', borderRadius:2, animation:'mouse-scroll 1.6s ease-in-out infinite' }}/>
+          <div
+            ref={scrollCue}
+            style={{
+              position: 'absolute', bottom: '3.5%', left: '50%',
+              transform: 'translateX(-50%)',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
+              zIndex: 10, pointerEvents: 'none', transition: 'opacity .4s',
+            }}
+          >
+            <div style={{ width: 22, height: 34, border: '2px solid rgba(255,255,255,.28)', borderRadius: 11, position: 'relative' }}>
+              <div style={{ position: 'absolute', top: 5, left: '50%', transform: 'translateX(-50%)', width: 3, height: 8, background: 'rgba(255,255,255,.6)', borderRadius: 2, animation: 'mouse-scroll 1.6s ease-in-out infinite' }}/>
             </div>
-            <span style={{ fontFamily:'var(--font-orbitron)', fontSize:10, letterSpacing:3, color:'rgba(255,255,255,.4)', textTransform:'uppercase' }}>Scroll to Begin</span>
+            <span style={{ fontFamily: 'var(--font-orbitron)', fontSize: 10, letterSpacing: 3, color: 'rgba(255,255,255,.4)', textTransform: 'uppercase' }}>Scroll to Begin</span>
           </div>
 
         </div>
