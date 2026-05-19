@@ -3,17 +3,27 @@ import { useEffect, useState } from 'react';
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onResize = (e: MediaQueryListEvent | MediaQueryList) => setIsMobile(e.matches);
+    onResize(mq);
+    mq.addEventListener('change', onResize);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      mq.removeEventListener('change', onResize);
+    };
   }, []);
 
   return (
     <nav style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
-      padding: '20px 48px',
+      padding: isMobile ? '16px 20px' : '20px 48px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       transition: 'background .4s, border-color .4s',
       borderBottom: `1px solid ${scrolled ? 'rgba(255,255,255,.07)' : 'transparent'}`,
@@ -25,14 +35,16 @@ export default function Nav() {
         POKÉMON
       </a>
 
-      <ul style={{ display:'flex', gap:36, listStyle:'none' }}>
-        {['World','Pokédex','Battle','Trainers'].map(l => (
-          <li key={l}><a href="#features" style={{ color:'rgba(255,255,255,.65)', textDecoration:'none', fontSize:13, fontWeight:700, letterSpacing:1.5, textTransform:'uppercase' }}>{l}</a></li>
-        ))}
-      </ul>
+      {!isMobile && (
+        <ul style={{ display:'flex', gap:36, listStyle:'none' }}>
+          {['World','Pokédex','Battle','Trainers'].map(l => (
+            <li key={l}><a href="#features" style={{ color:'rgba(255,255,255,.65)', textDecoration:'none', fontSize:13, fontWeight:700, letterSpacing:1.5, textTransform:'uppercase' }}>{l}</a></li>
+          ))}
+        </ul>
+      )}
 
-      <a href="#cta" style={{ background:'#CC0000', color:'#fff', padding:'11px 26px', borderRadius:50, fontFamily:'var(--font-orbitron)', fontSize:12, fontWeight:700, letterSpacing:1.5, textTransform:'uppercase', textDecoration:'none' }}>
-        Begin Journey
+      <a href="#cta" style={{ background:'#CC0000', color:'#fff', padding: isMobile ? '9px 16px' : '11px 26px', borderRadius:50, fontFamily:'var(--font-orbitron)', fontSize: isMobile ? 10 : 12, fontWeight:700, letterSpacing:1.5, textTransform:'uppercase', textDecoration:'none' }}>
+        {isMobile ? 'Begin' : 'Begin Journey'}
       </a>
     </nav>
   );

@@ -52,7 +52,7 @@ export default function Features() {
         </div>
 
         {/* Stats */}
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', border:'1px solid rgba(255,255,255,.07)', borderRadius:16, overflow:'hidden', background:'rgba(255,255,255,.025)' }}>
+        <div className="stats-grid">
           {stats.map(s => (
             <div key={s.l} style={{ padding:'30px 20px', textAlign:'center' }}>
               <span style={{ display:'block', fontFamily:'var(--font-orbitron)', fontSize:'clamp(26px,4vw,48px)', fontWeight:900, background:'linear-gradient(135deg,#FFD700,#ff8c00)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text', marginBottom:6 }}>{s.n}</span>

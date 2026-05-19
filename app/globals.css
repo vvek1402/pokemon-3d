@@ -20,3 +20,31 @@ body { background: #000; color: #fff; overflow-x: hidden; }
   0%,100% { transform: translateX(-50%) translateY(0); opacity: 1; }
   80%     { transform: translateX(-50%) translateY(12px); opacity: 0; }
 }
+
+/* ── Responsive Stats Grid ──────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255,255,255,.025);
+}
+
+@media (max-width: 639px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid > div:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.07); }
+  .stats-grid > div:nth-child(odd)  { border-right: 1px solid rgba(255,255,255,.07); }
+}
+
+/* ── Responsive Footer ──────────────────────────────────────── */
+.footer-root { padding: 36px 48px; }
+
+@media (max-width: 767px) {
+  .footer-root {
+    padding: 28px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

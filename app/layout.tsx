@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Orbitron, Nunito } from 'next/font/google';
 import './globals.css';
 
@@ -8,6 +8,11 @@ const nunito   = Nunito({ subsets: ['latin'], variable: '--font-nunito', weight:
 export const metadata: Metadata = {
   title: 'Pokémon — Choose Your Destiny',
   description: 'A world of wonder awaits.',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
